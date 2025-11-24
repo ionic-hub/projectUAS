@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Data Laptop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f0f4f8;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #002f4b;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      width: 100%;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      padding: 12px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background-color: #005b8a;
+    }
+
+    .logout-container {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      justify-content: center;
+    }
+
+    .logout-sidebar-btn {
+      background: linear-gradient(135deg, #ff5e62, #ff1c1c);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .logout-sidebar-btn:hover {
+      background: linear-gradient(135deg, #e60000, #b30000);
+      transform: scale(1.03);
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+    }
+
+    .header {
+      background-color: #006699;
+      padding: 18px 25px;
+      color: white;
+      font-size: 22px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .edit-table-btn {
+  background: linear-gradient(135deg, #28a745, #218838);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+
+  /* Tambahkan ini */
+  margin-bottom: 20px;
+}
+
+
+.edit-table-btn:hover {
+  background: linear-gradient(135deg, #1e7e34, #19692c);
+  transform: scale(1.03);
+}
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    th,
+    td {
+      padding: 12px 15px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    th {
+      background-color: #004466;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f5f5f5;
+    }
+
+    @media screen and (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .sidebar ul {
+        display: flex;
+        gap: 15px;
+      }
+
+      .sidebar ul li {
+        padding: 10px 20px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <div class="menu">
+      <h2>LAPTOPGIMI</h2>
+      <ul>
+        <li><a href="kriteria.html"><strong>Bobot Kriteria</strong></a></li>
+        <li><a href="InputLaptopAdmin.html">Input Data Laptop</a></li>
+        <li><a href="DataLaptopAdmin.html">Data Laptop</a></li>
+      </ul>
+    </div>
+    <div class="logout-container">
+      <button class="logout-sidebar-btn" onclick="konfirmasiLogout()">
+        <span class="material-icons">logout</span>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="header">Data Laptop</div>
+
+    <!-- Tombol Edit di Atas Tabel -->
+    <button id="editAllBtn" class="edit-table-btn">Edit Tabel</button>
+
+    <table id="dataTable">
+      <thead>
+        <tr>
+          <th>Laptop</th>
+          <th>RAM</th>
+          <th>Processor</th>
+          <th>SSD</th>
+          <th>Batre</th>
+          <th>Ukuran</th>
+          <th>Harga</th>
+          <th>Merk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Victus 16</td>
+          <td>8</td>
+          <td>3</td>
+          <td>512</td>
+          <td>5</td>
+          <td>16</td>
+          <td>20</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>LOQ Essential</td>
+          <td>8</td>
+          <td>3</td>
+          <td>256</td>
+          <td>4</td>
+          <td>14</td>
+          <td>12</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>LOQ 15IAX9</td>
+          <td>16</td>
+          <td>3</td>
+          <td>512</td>
+          <td>6</td>
+          <td>15</td>
+          <td>13</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>Legion 5i</td>
+          <td>32</td>
+          <td>7</td>
+          <td>1000</td>
+          <td>8</td>
+          <td>15</td>
+          <td>23</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>Bravo 15 C7V</td>
+          <td>16</td>
+          <td>4</td>
+          <td>512</td>
+          <td>5</td>
+          <td>15</td>
+          <td>15</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>Asus ROG G531GD</td>
+          <td>8</td>
+          <td>3</td>
+          <td>1000</td>
+          <td>4</td>
+          <td>15</td>
+          <td>14</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>MSI Thin A15 B7VE</td>
+          <td>16</td>
+          <td>4</td>
+          <td>512</td>
+          <td>6</td>
+          <td>16</td>
+          <td>16</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <td>725</td>
+          <td>8</td>
+          <td>7</td>
+          <td>256</td>
+          <td>3</td>
+          <td>14</td>
+          <td>11</td>
+          <td>1</td>
+        </tr>
+        <tr>
+          <td>Legion Y530 15ICH</td>
+          <td>12</td>
+          <td>3</td>
+          <td>512</td>
+          <td>5</td>
+          <td>15</td>
+          <td>17</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>LOQ</td>
+          <td>16</td>
+          <td>5</td>
+          <td>512</td>
+          <td>6</td>
+          <td>15</td>
+          <td>12</td>
+          <td>3</td>
+        </tr>
+        <tr>
+          <td>TUF</td>
+          <td>32</td>
+          <td>3</td>
+          <td>1000</td>
+          <td>7</td>
+          <td>14</td>
+          <td>18</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>Victus 15</td>
+          <td>16</td>
+          <td>3</td>
+          <td>512</td>
+          <td>6</td>
+          <td>15</td>
+          <td>17</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>Vivobook Pro 16</td>
+          <td>12</td>
+          <td>5</td>
+          <td>1000</td>
+          <td>8</td>
+          <td>16</td>
+          <td>28</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>ROG Zephyrus</td>
+          <td>32</td>
+          <td>7</td>
+          <td>2000</td>
+          <td>12</td>
+          <td>14</td>
+          <td>32</td>
+          <td>5</td>
+        </tr>
+        <tr>
+          <td>Victus 16</td>
+          <td>16</td>
+          <td>4</td>
+          <td>512</td>
+          <td>6</td>
+          <td>16</td>
+          <td>10</td>
+          <td>2</td>
+        </tr>
+        <tr>
+          <td>GF63</td>
+          <td>8</td>
+          <td>3</td>
+          <td>512</td>
+          <td>5</td>
+          <td>15</td>
+          <td>12</td>
+          <td>4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    const editBtn = document.getElementById('editAllBtn');
+    const cells = document.querySelectorAll('#dataTable tbody td');
+    let isEditable = false;
+
+    editBtn.addEventListener('click', () => {
+      isEditable = !isEditable;
+      cells.forEach(cell => {
+        cell.contentEditable = isEditable;
+        cell.style.backgroundColor = isEditable ? '#fff8e1' : '';
+      });
+      editBtn.textContent = isEditable ? 'Selesai Edit' : 'Edit Tabel';
+    });
+  </script>
+</body>
+
+</html>

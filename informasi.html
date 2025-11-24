@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Informasi Laptopify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      background-color: #f0f4f8;
+    }
+
+    .sidebar {
+      width: 240px;
+      background-color: #002f4b;
+      color: white;
+      padding: 30px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      width: 100%;
+    }
+
+    .sidebar a:hover {
+      text-decoration: underline;
+    }
+
+    .sidebar h2 {
+      font-size: 22px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    .sidebar ul {
+      list-style: none;
+    }
+
+    .sidebar ul li {
+      padding: 12px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .sidebar ul li:hover {
+      background-color: #005b8a;
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px 40px;
+      overflow-y: auto;
+    }
+
+    .header {
+      background-color: #006699;
+      padding: 18px 25px;
+      color: white;
+      font-size: 22px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .section {
+      background-color: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .section h3 {
+      color: #004466;
+      margin-bottom: 15px;
+      font-size: 18px;
+    }
+
+    .section p,
+    .section ol {
+      color: #333;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .section ol {
+      padding-left: 20px;
+    }
+
+    .section ol li {
+      margin-bottom: 12px;
+    }
+
+    .button-container {
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    .button-container a {
+      background-color: #006699;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 15px;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      display: inline-block;
+    }
+
+    .button-container a:hover {
+      background-color: #004f73;
+      transform: scale(1.05);
+    }
+
+    @media screen and (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        flex-direction: row;
+        overflow-x: auto;
+      }
+
+      .sidebar ul {
+        display: flex;
+        gap: 15px;
+      }
+
+      .sidebar ul li {
+        padding: 10px 20px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2>LAPTOPGIMI</h2>
+    <ul>
+      <li><a href="informasi.html">Informasi</a></li>
+      <li><a href="PenillaianAtribut.html">Penilaian Atribut</a></li>
+      <li><a href="NilaiAkhir.html"><strong>Peringkat Akhir</strong></a></li>
+    </ul>
+  </div>
+
+  <div class="content">
+    <div class="header">Informasi Laptopify</div>
+    <div class="section">
+      <h3>Deskripsi</h3>
+      <p>
+        Laptopify merupakan sistem pendukung keputusan yang membantu Anda memilih laptop terbaik di e-commerce
+        berdasarkan kriteria yang sesuai dengan preferensi Anda.
+      </p>
+      <br />
+      <h3>Langkah-langkah untuk Mendapatkan Rekomendasi Laptop</h3>
+      <ol>
+        <li><strong>Masukkan Bobot Kriteria:</strong> Pilih tingkat kepentingan setiap kriteria seperti RAM, CPU, SSD,
+          dll dengan memberi nilai antara 1–4, yaitu:<br>
+          1 = Tidak Penting<br>
+          2 = Kurang Penting<br>
+          3 = Cukup Penting<br>
+          4 = Sangat Penting
+        </li>
+        <li><strong>Dapatkan Rekomendasi Laptop:</strong> Klik tombol <em>Cari Laptop</em>, dan sistem akan langsung
+          menampilkan rekomendasi terbaik berdasarkan bobot kriteria yang Anda input.</li>
+      </ol>
+
+      <div class="button-container">
+        <a href="PenillaianAtribut.html">➤ Mulai Penilaian Atribut</a>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
